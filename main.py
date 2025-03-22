@@ -23,6 +23,8 @@ def main():
                         help="Number of concurrent downloads (default: 10)")
     parser.add_argument("--resume", action="store_true",
                         help="Resume previous download operation")
+    parser.add_argument("--sort-by", choices=["popularity", "alphabetical"], default="alphabetical",
+                        help="Sort packages by popularity (default: alphabetical)")
     
     args = parser.parse_args()
     
@@ -69,13 +71,15 @@ def main():
             # Download specific packages
             downloader.download_packages(package_list, resume=args.resume)
         elif args.bulk:
-            # Download bulk packages
-            downloader.download_bulk(limit=args.limit, resume=args.resume)
+            # Download bulk packages with sorting option
+            sort_by = "popularity" if args.sort_by == "popularity" else None
+            downloader.download_bulk(limit=args.limit, resume=args.resume, sort_by=sort_by)
         else:
             # Download default set of popular packages
             default_limit = 100  # A reasonable default
+            sort_by = "popularity" if args.sort_by == "popularity" else None
             print(f"Downloading top {default_limit} {ecosystem} packages...")
-            downloader.download_bulk(limit=default_limit, resume=args.resume)
+            downloader.download_bulk(limit=default_limit, resume=args.resume, sort_by=sort_by)
     
     # Print summary statistics
     print_stats(args.output_dir, args.ecosystems)

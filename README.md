@@ -71,6 +71,18 @@ Download packages from a file (one package name per line):
 python main.py --ecosystems npm --package-file packages.txt
 ```
 
+# Download the top 50 most popular PyPI packages
+```bash
+python main.py --ecosystems pypi --bulk --limit 50 --sort-by popularity
+```
+# Download top 100 packages from all ecosystems sorted by popularity
+```bash 
+python main.py --sort-by popularity
+```
+# Download the 200 most popular npm packages
+```bash
+python main.py --ecosystems npm --bulk --limit 200 --sort-by popularity
+```
 ## 🔧 Command Options
 
 | Option | Description |
