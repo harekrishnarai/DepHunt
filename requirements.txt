@@ -4,6 +4,6 @@ semgrep==1.34.0
 safety==2.3.5
 
 # Common dependencies - customize based on your actual needs
-requests==2.31.0
+requests==2.33.0
 pyyaml==6.0.1
 tqdm==4.62.3
